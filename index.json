@@ -51,6 +51,14 @@
       "language": "ar"
     },
     {
+      "id": "alfajertvlive",
+      "name": "AlfajerTV Live",
+      "version": "1.0.0",
+      "icon": "https://tv.alfajertv.com/app-icon-512.png",
+      "file": "alfajertvlive.json",
+      "language": "ar"
+    },
+    {
       "id": "apibay",
       "name": "apibay (The Pirate Bay)",
       "version": "1.0.0",
