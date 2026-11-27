@@ -2,7 +2,7 @@
   "format": 1,
   "id": "alfajertvlive",
   "name": "AlfajerTV Live",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "ar",
   "icon": "https://tv.alfajertv.com/app-icon-512.png",
 
@@ -15,6 +15,7 @@
   },
 
   "titleCleanup": false,
+  "live": true,
 
   "notes": "Al Fajer TV's live channels (checked 2026-11-27). Every step uses the site's own API, no HTML: /api/get-stream.php answers {\"streams\": {\"fajer1\": \"<m3u8>\", …}} with every channel, and the same call with ?channel=<id> answers that channel alone. The row reads the full list; each channel's link is that one-channel call, so nothing signed is kept: Play asks the API again and plays the fresh HLS link it gives (vstream*.hadara.ps:8443, or e1/e2.alfajertv.com for the HD 2 feeds). The links are signed and the API answers by the viewer's location (it said westbank from here); from abroad it may answer other links or none. The web page's own player also asks api/assign.php for a less busy server on Fajer 1/3/4/5 and fails over between e1/e2 edges; this plugin does neither. No search: the site has only these channels.",
 
