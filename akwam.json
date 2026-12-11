@@ -2,7 +2,7 @@
   "format": 1,
   "id": "akwam",
   "name": "Akwam",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "language": "ar",
   "icon": "https://akwam.ss/files/social_logo.png",
 
@@ -20,7 +20,7 @@
   "notes": "No API (checked 2026-10-25): every step reads HTML. A User-Agent is required, the site refuses requests without one. go.ak.sv is dead: the quality tabs link straight to akwam.ss/watch/... pages, so there is no resolve step.",
 
   "sections": [
-    { "id": "recent",          "title": "Recently Added",    "titleAr": "أضيف حديثا",         "path": "/recent?page={page}" },
+    { "id": "recent",          "title": "Recently Added",    "titleAr": "أضيف حديثا",         "path": "/recent?page={page}", "kind": "mixed" },
     { "id": "movies",          "title": "All Movies",        "titleAr": "كل الأفلام",         "path": "/movies?page={page}", "kind": "movie" },
     { "id": "arabic-movies",   "title": "Arabic Movies",     "titleAr": "أفلام عربية",        "path": "/movies?section=29&page={page}", "kind": "movie" },
     { "id": "foreign-movies",  "title": "Foreign Movies",    "titleAr": "أفلام أجنبية",       "path": "/movies?section=30&page={page}", "kind": "movie" },
