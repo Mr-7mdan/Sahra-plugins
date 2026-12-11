@@ -2,12 +2,12 @@
   "format": 2,
   "id": "asiatvdrama",
   "name": "AsiaTVDrama",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "language": "ar",
-  "icon": "https://astvd.com/wp-content/uploads/2026/10/cropped-AsialogoDrama-192x192.png",
+  "icon": "https://astvdrama.net/wp-content/uploads/2026/10/cropped-icon2-192x192.png",
 
-  "address": "https://astvd.com",
-  "fallbackAddresses": ["https://asiatvdrama.com"],
+  "address": "https://astvdrama.net",
+  "fallbackAddresses": [],
 
   "headers": {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
@@ -15,7 +15,7 @@
 
   "requires": ["doodstream", "okru", "vidmoly", "streamwish", "streamhg", "voe", "byse", "streamtape", "vinovo", "vidara", "vk"],
 
-  "notes": "Checked 2026-10-26 (servers re-checked on six titles that evening). Lists, search, series pages and the episode page are HTML (WordPress). The servers come from the site's API: the episode page's form names the backend (today asiawiki.me) and the episode number, and {backend}/wp-admin/admin-ajax.php?action=fetch_episode&id=N answers JSON whose servers are name → <iframe>. A movie is a series page with one episode, so the first step finds that episode. Every server is listed. Its name picks the resolver (EarnVids, LuluVdo, VidHide and StreamWish's sw… domains are StreamWish), so their changing domains need no list; VK (vk.com) has its own resolver, installed with the plugin and picked by host. DoodStream servers on older titles point at dsvplay.com, which did not resolve (DNS) on 2026-10-26; newer ones use playmogo.com. BySE and FileMoon are one backend whose API answers encrypted; the BySE resolver decrypts it. Streamtape, Vinovo and Vidara have their own resolvers; Vgembed and BigWarp have none and show as “Get resolver” (BigWarp hands non-browser players a decoy clip); AsiaTvPlayer's host has been down (Cloudflare 525) since it was first checked. Titles keep their English name when the site gives one (better matching). Korean dramas list no episodes to visitors without an account, so they have no row here; they still turn up in search.",
+  "notes": "Moved 2026-12-11 to astvdrama.net. The old addresses (astvd.com, asiatvdrama.com) now answer every page with a “we moved” notice, so they are NOT listed as fallbacks: the app would take the notice for a working site and stay on it. The notice hides the new address from robots, so expect another move. Title links are now numbers (/drama/107138/), so a link no longer says movie or series: each row takes its kind from its section, and search lists everything as a series (a movie found by search opens as a series with one episode, and plays). A movie posted before its video (no episode on its page yet) gives no servers until the site adds it. Checked 2026-10-26 (servers re-checked on six titles that evening; again on four titles 2026-12-11, same names plus “peeplayer”, a second copy of the StreamHG link). Lists, search, series pages and the episode page are HTML (WordPress). The servers come from the site's API: the episode page's form names the backend (today asiawiki.me) and the episode number, and {backend}/wp-admin/admin-ajax.php?action=fetch_episode&id=N answers JSON whose servers are name → <iframe>. A movie is a series page with one episode, so the first step finds that episode. Every server is listed. Its name picks the resolver (EarnVids, LuluVdo, VidHide and StreamWish's sw… domains are StreamWish), so their changing domains need no list; VK (vk.com) has its own resolver, installed with the plugin and picked by host. DoodStream servers on older titles point at dsvplay.com, which did not resolve (DNS) on 2026-10-26; newer ones use playmogo.com. BySE and FileMoon are one backend whose API answers encrypted; the BySE resolver decrypts it. Streamtape, Vinovo and Vidara have their own resolvers; Vgembed and BigWarp have none and show as “Get resolver” (BigWarp hands non-browser players a decoy clip); AsiaTvPlayer's host has been down (Cloudflare 525) since it was first checked. Titles keep their English name when the site gives one (better matching). Korean dramas list no episodes to visitors without an account, so they have no row here; they still turn up in search.",
 
   "titleStrip": ["الكوري", "الكورية", "الصيني", "الصينية", "الياباني", "اليابانية", "التايلاندي", "التايلاندية", "التايلندي", "التايلندية", "التايواني", "التايوانية", "الفلبيني", "الهندي", "الاسيوي", "الآسيوي"],
 
@@ -28,7 +28,22 @@
   ],
 
   "search": {
-    "path": "/?s={words}"
+    "path": "/?s={words}",
+    "list": {
+      "each": { "using": "css", "select": "div.block-post2" },
+      "fields": {
+        "title":  { "using": "css", "select": "a", "take": "title", "cleanup": [
+          { "replace": "^(?:19|20)\\d\\d\\s+", "with": "" },
+          { "replace": "^[^A-Za-z]*?(\\d*[A-Za-z][^\\u0600-\\u06FF]*[A-Za-z0-9!?.])[^A-Za-z]*$", "with": "$1" } ] },
+        "link":   { "using": "css", "select": "a", "take": "href" },
+        "poster": { "using": "css", "select": "img", "take": "data-img" },
+        "year":   { "using": "css", "select": "a", "take": "title", "cleanup": [ { "replace": "^.*?\\b((?:19|20)\\d\\d)\\b.*$", "with": "$1" } ] }
+      },
+      "kindRule": [
+        { "linkContains": "/drama/", "kind": "series" }
+      ],
+      "nextPage": { "using": "css", "select": "a.next.page-numbers", "take": "href" }
+    }
   },
 
   "list": {
@@ -41,11 +56,6 @@
       "poster": { "using": "css", "select": "img", "take": "data-img" },
       "year":   { "using": "css", "select": "a", "take": "title", "cleanup": [ { "replace": "^.*?\\b((?:19|20)\\d\\d)\\b.*$", "with": "$1" } ] }
     },
-    "kindRule": [
-      { "linkContains": "%d9%81%d9%8a%d9%84%d9%85", "kind": "movie" },
-      { "linkContains": "%D9%81%D9%8A%D9%84%D9%85", "kind": "movie" },
-      { "linkContains": "/drama/", "kind": "series" }
-    ],
     "nextPage": { "using": "css", "select": "a.next.page-numbers", "take": "href" }
   },
 
@@ -105,7 +115,7 @@
         "source": { "using": "json", "path": "key", "cleanup": [ { "trim": true }, { "map": { "VEO": "VOE" } } ] },
         "resolver": { "using": "json", "path": "key", "cleanup": [
           { "map": { "DoodStream": "doodstream", "Ok.ru": "okru", "VidMoly": "vidmoly", "Vidmoly": "vidmoly",
-                     "LuluVdo": "streamwish", "EarnVids": "streamwish", "VidHide": "streamwish", "StreamWish": "streamwish", "StreamHG": "streamhg", "VEO": "voe", "VOE": "voe",
+                     "LuluVdo": "streamwish", "EarnVids": "streamwish", "VidHide": "streamwish", "StreamWish": "streamwish", "StreamHG": "streamhg", "peeplayer": "streamhg", "VEO": "voe", "VOE": "voe",
                      "BySE": "byse", "FileMoon": "byse", "Streamtape": "streamtape", "Vinovo": "vinovo", "Vidara": "vidara" } } ] }
       }
     },
