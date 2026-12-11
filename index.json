@@ -105,7 +105,7 @@
     {
       "id": "doodstream",
       "name": "DoodStream",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "file": "resolvers/doodstream.json",
       "hosts": [
         "doodstream.*",
@@ -115,7 +115,8 @@
         "d000d.*",
         "ds2play.*",
         "doodcdn.*",
-        "do7go.*"
+        "do7go.*",
+        "my3cloud.*"
       ]
     },
     {
