@@ -2,7 +2,7 @@
   "format": 2,
   "id": "arabseed",
   "name": "ArabSeed",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "language": "ar",
   "icon": "https://arabseeds.watch/wp-content/uploads/2026/07/cropped-arbb-192x192.png",
 
@@ -18,7 +18,7 @@
   "notes": "Checked 2026-10-25. Every step reads HTML: the site's WordPress JSON gives titles and links only, no posters, seasons or episodes. Series rows show one card per show and season (the list's series field: the card title without its episode number); opening one shows its series page, and the library keeps the card under that season's /series/ page (series.link), not the episode it linked to. The servers are on the title's /watch/ page: doodstream and mixdrop play through their resolvers, upbom.cam (the site's own server) holds the video in its page, so its servers are marked “direct” (no resolver needed). The watch page gives no quality per server: data-quality is only 0 or 1, and a “1” server's qualities come from the site's /get_quality.php, which Sahra does not read. New episodes can have no servers yet.",
 
   "sections": [
-    { "id": "recent",          "title": "Recently Added",   "titleAr": "أضيف حديثا",       "path": "/recently/page/{page}/" },
+    { "id": "recent",          "title": "Recently Added",   "titleAr": "أضيف حديثا",       "path": "/recently/page/{page}/", "kind": "mixed" },
     { "id": "foreign-movies",  "title": "Foreign Movies",   "titleAr": "أفلام أجنبية",     "path": "/category/films/foreign-movies/page/{page}/", "kind": "movie" },
     { "id": "arabic-movies",   "title": "Arabic Movies",    "titleAr": "أفلام عربية",      "path": "/category/films/arabic-movies/page/{page}/", "kind": "movie" },
     { "id": "turkish-movies",  "title": "Turkish Movies",   "titleAr": "أفلام تركية",      "path": "/category/films/turkish-movies/page/{page}/", "kind": "movie" },
