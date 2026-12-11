@@ -2,12 +2,12 @@
   "format": 2,
   "id": "egydead",
   "name": "EgyDead",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "language": "ar",
-  "icon": "https://tv10.egydead.live/wp-content/uploads/2019/01/cropped-yXYdE2f-192x192.png",
+  "icon": "https://tv11.egydead.live/wp-content/uploads/2019/01/cropped-yXYdE2f-192x192.png",
 
-  "address": "https://tv10.egydead.live",
-  "fallbackAddresses": ["https://egydead.fyi", "https://egydead.rip", "https://w.egydead.live"],
+  "address": "https://tv11.egydead.live",
+  "fallbackAddresses": ["https://egydead.fyi", "https://egydead.rip", "https://w.egydead.live", "https://tv10.egydead.live"],
   "addressFinder": {
     "probe": { "address": "https://tv{n}.egydead.live", "path": "/home/", "tries": 30, "every": 3 }
   },
@@ -18,7 +18,7 @@
 
   "requires": ["vidmoly", "mixdrop", "doodstream", "streamwish", "voe", "uqload", "vidara", "byse"],
 
-  "notes": "Checked 2026-10-26. egydead.fyi (the site's own portal, unchallenged; it keeps the path), egydead.rip and w.egydead.live all move to tv10.egydead.live; when the number moves on and they fail, the probe counts up tv{n}.egydead.live (/home/ answers 200, / redirects). Lists, search, series, season and episode pages are HTML (WordPress; its wp-json lists movies only, not series or episodes). Series sections list their newest episodes and seasons; the list's series field makes one card per show and season, linking to that season's page (built from the episode's link: {address}/seasons/<show>-sNN/; the site redirects a guessed slug to the real one); an episode's or series' page has no episode list, so seasonPage follows its link to the season page. The servers come from the MegaMax player's own API: the watch page ({link}watch/) names the player page, whose Inertia JSON lists each stream (816p, 720p, 480p) with its mirrors. One row per mirror. VidMoly, MixDrop, DoodStream, EarnVids (StreamWish), VOE, Uqload, Vidara and BySE play; BySE's links are on a domain of its own (byseraguci.com on 2026-10-26) that changes, so its driver name picks the BySE resolver, as for EarnVids and Vidara. The StreamHG mirrors link streamwish.to, which the StreamWish resolver takes. StreamRuby has no resolver yet and shows as “Get resolver”. Many films are listed twice, the Arabic-dubbed version (its own page, address ending -ar, title ending مدبلج) beside the subtitled one (title ending مترجم); the title cleanup takes both words off, so the list's quality field reads مدبلج from the dubbed one's title and shows it under the card.",
+  "notes": "Checked 2026-12-11, after the site was rebuilt on tv11.egydead.live: episodes are now at /episode/<show>-sNNeMM/ (or -eMM for a show with one season), seasons at /season/<show>-sNN/, shows at /serie/<show>/; films are at /<english-name>/; the Dubbed and Indian film categories moved; the old /watch/ pages are gone (they send you to the home page). Every page of the site now sits behind a browser check, passed once in the sheet Sahra opens. egydead.fyi, egydead.rip and w.egydead.live move to the current tv{n}.egydead.live; when the number moves on, the probe counts up. Lists, search, series, season and episode pages are HTML (WordPress). Series sections list their newest episodes and seasons; the list's series field makes one card per show and season, linking to that season's page when the episode's link names its season (built from it: {address}/season/<show>-sNN/); episodes of a one-season show share a card that opens from the newest episode. An episode's or series' page has no episode list, so seasonPage follows its link to the season page. The servers come from the MegaMax player's own API: the site's own Watch button posts View=1 to the title's page (HTML, the fragile step), and the answer names the player page (a1sgt2f54.sbs on 2026-12-11; the address changes, only its /iframe/ part is relied on), whose Inertia JSON lists each stream (1080p, 720p, 480p) with its mirrors. Film collections (/assembly/ cards in the film sections) are not handled: they open as a film and find no servers. One row per mirror. VidMoly, MixDrop, DoodStream, EarnVids (StreamWish), VOE, Uqload, Vidara and BySE play; BySE's links are on a domain of its own (byseraguci.com on 2026-10-26) that changes, so its driver name picks the BySE resolver, as for EarnVids and Vidara. The StreamHG mirrors link streamwish.to, which the StreamWish resolver takes. StreamRuby has no resolver yet and shows as “Get resolver”. Many films are listed twice, the Arabic-dubbed version (its own page, address ending -ar, title ending مدبلج) beside the subtitled one (title ending مترجم); the title cleanup takes both words off, so the list's quality field reads مدبلج from the dubbed one's title and shows it under the card.",
 
   "titleStrip": ["مترجم و مدبلج", "مترجمة و مدبلجة"],
 
@@ -27,9 +27,9 @@
     { "id": "arabic-movies",   "title": "Arabic Movies",      "titleAr": "أفلام عربية",        "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D8%B9%D8%B1%D8%A8%D9%8A/page/{page}/", "kind": "movie" },
     { "id": "turkish-movies",  "title": "Turkish Movies",     "titleAr": "أفلام تركية",        "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D8%AA%D8%B1%D9%83%D9%8A%D8%A9/page/{page}/", "kind": "movie" },
     { "id": "asian-movies",    "title": "Asian Movies",       "titleAr": "أفلام آسيوية",       "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D8%A7%D8%B3%D9%8A%D9%88%D9%8A%D8%A9/page/{page}/", "kind": "movie" },
-    { "id": "dubbed-movies",   "title": "Dubbed Movies",      "titleAr": "أفلام مدبلجة",       "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D8%A7%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D9%85%D8%AF%D8%A8%D9%84%D8%AC%D8%A9/page/{page}/", "kind": "movie" },
+    { "id": "dubbed-movies",   "title": "Dubbed Movies",      "titleAr": "أفلام مدبلجة",       "path": "/category/english-movies/english-movies-dubbed/page/{page}/", "kind": "movie" },
     { "id": "cartoon-movies",  "title": "Animated Movies",    "titleAr": "أفلام كرتون",        "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D9%83%D8%B1%D8%AA%D9%88%D9%86/page/{page}/", "kind": "movie" },
-    { "id": "indian-movies",   "title": "Indian Movies",      "titleAr": "أفلام هندية",        "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D9%87%D9%86%D8%AF%D9%8A%D8%A9/page/{page}/", "kind": "movie" },
+    { "id": "indian-movies",   "title": "Indian Movies",      "titleAr": "أفلام هندية",        "path": "/category/hindi-movies/page/{page}/", "kind": "movie" },
     { "id": "documentaries",   "title": "Documentaries",      "titleAr": "أفلام وثائقية",      "path": "/category/%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D9%88%D8%AB%D8%A7%D8%A6%D9%82%D9%8A%D8%A9/page/{page}/", "kind": "movie" },
     { "id": "english-series",  "title": "English Series",     "titleAr": "مسلسلات أجنبية",     "path": "/series-category/english-series/page/{page}/", "kind": "series" },
     { "id": "arabic-series",   "title": "Arabic Series",      "titleAr": "مسلسلات عربية",      "path": "/series-category/arabic-series/page/{page}/", "kind": "series" },
@@ -53,9 +53,14 @@
       "quality": { "using": "css", "select": "a", "take": "title", "cleanup": [
         { "replace": "^(?!.*مترجمة?\\s+و\\s*مدبلج).*\\sمدبلج[ةه]?\\s*$", "with": "مدبلج" },
         { "replace": "^(?!مدبلج$).*$", "with": "" } ] },
-      "series": { "using": "css", "select": "a", "take": "href", "cleanup": [ { "replace": "^(https?://[^/]+)/(?:episodes|seasons)/(.+?-s\\d+)(?:e\\d+)?(-ar)?/?$", "with": "$1/seasons/$2$3/" } ] }
+      "series": { "using": "css", "select": "a", "take": "href", "cleanup": [
+        { "replace": "^(https?://[^/]+)/(?:episodes?|seasons?)/(.+?-s\\d+)(?:e\\d+)?(-ar)?/?$", "with": "$1/season/$2$3/" },
+        { "replace": "^https?://[^/]+/episodes?/(.+?)-e\\d+(-ar)?/?$", "with": "$1$2" } ] }
     },
     "kindRule": [
+      { "linkContains": "/episode/",  "kind": "series" },
+      { "linkContains": "/season/",   "kind": "series" },
+      { "linkContains": "/serie/",    "kind": "series" },
       { "linkContains": "/episodes/", "kind": "series" },
       { "linkContains": "/seasons/",  "kind": "series" },
       { "linkContains": "/series/",   "kind": "series" },
@@ -66,8 +71,8 @@
   },
 
   "series": {
-    "link": { "using": "css", "select": "link[rel=canonical][href*=\"/seasons/\"]", "take": "href" },
-    "seasonPage": { "using": "css", "select": "#breadcrumbs a[href*=\"/seasons/\"], .seasons-list a[href*=\"/seasons/\"]", "take": "href" },
+    "link": { "using": "css", "select": "link[rel=canonical][href*=\"/season/\"]", "take": "href" },
+    "seasonPage": { "using": "css", "select": "#breadcrumbs a[itemprop=url][href*=\"/season/\"], .seasons-list a[href*=\"/season/\"]", "take": "href" },
     "title": { "using": "css", "select": ".singleTitle em", "cleanup": [
       { "replace": "\\s+الموسم.*$", "with": "" }, { "trim": true } ] },
     "season": { "using": "css", "select": ".singleTitle em", "cleanup": [
@@ -104,7 +109,8 @@
 
   "play": {
     "qualitiesSteps": [
-      { "request": { "path": "{link}watch/" },
+      { "request": { "method": "POST", "path": "{link}", "headers": { "Referer": "{link}" },
+                     "body": { "type": "form", "fields": { "View": "1" } } },
         "extract": { "using": "css", "select": "li[data-link*=\"/iframe/\"]", "take": "data-link" },
         "as": "player" },
       { "request": { "path": "{player}", "headers": { "Referer": "{address}/" } },
