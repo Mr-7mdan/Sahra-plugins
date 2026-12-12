@@ -284,7 +284,7 @@
     {
       "id": "vidzee",
       "name": "Vidzee",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "file": "resolvers/vidzee.json",
       "hosts": [
         "player.vidzee.*"
