@@ -61,7 +61,7 @@
     {
       "id": "akwampro",
       "name": "AkwamPro",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "icon": "https://www.akwam.pro/assets/42ca06d0/df59abd02728.png",
       "file": "akwampro.json",
       "language": "ar"
@@ -274,7 +274,7 @@
     {
       "id": "twoembed",
       "name": "2Embed (VidSrc.buzz)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "resolvers/twoembed.json",
       "hosts": [
         "2embed.*",
@@ -284,7 +284,7 @@
     {
       "id": "vidzee",
       "name": "Vidzee",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "file": "resolvers/vidzee.json",
       "hosts": [
         "player.vidzee.*"
@@ -293,7 +293,7 @@
     {
       "id": "vidnext",
       "name": "VidNext",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "file": "resolvers/vidnext.json",
       "hosts": [
         "vidnext.*"
