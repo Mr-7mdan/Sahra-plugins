@@ -1,0 +1,135 @@
+{
+  "format": 2,
+  "id": "akwampro",
+  "name": "AkwamPro",
+  "version": "1.0.0",
+  "language": "ar",
+  "icon": "https://www.akwam.pro/assets/42ca06d0/df59abd02728.png",
+  "address": "https://www.akwam.pro",
+  "fallbackAddresses": [],
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+  },
+  "requires": ["twoembed", "vidzee", "vidnext"],
+  "notes": "Checked 2026-12-12. A different site from Akwam (akwam.json): its own pages, API and video hosts. Every title is filed under its TMDB number (/cinema-film/540009-dachra/), so matching is exact. Sections: HTML (the archive pages' poster tiles). Search: API (/gj/search/suggest?q=…, JSON, 8 results, no second page). Series and seasons: HTML (each season is its own page, /series-N/; the series' page shows the newest season). A season's page lists its newest 30 episodes; the rest are behind its range buttons (1–30, 31–37), and moreEpisodes asks the site's API for each of those ranges (/gj/tv/ID/season/N/episodes?from=FIRST, JSON), at most 20 of them. Details: HTML. Servers: API (/gj/play/movie/ID or /gj/play/tv/ID/SEASON/EPISODE, JSON; the numbers are read from the title's or episode's page). The site hosts no video: its API lists eight outside players, all keyed by the TMDB number. Sahra lists the three it can play: server 6 (2embed.cc, resolver twoembed), the backup server (player.vidzee.wtf, resolver vidzee) and server 5 (vidnext.pro, resolver vidnext: well-known films only, so the qualities rule moves it to the end of the list: that is what its within/replace does, and the install check tries the first server only). When one says \"Nothing matched\", it does not have that title: pick another. The other five are left out because no resolver can open them: vidsrc.sh (server 1) decrypts its links with a WebAssembly module, vidfast.vc and vidcore.io (3, 4) compute their requests inside a virtual machine in an outside script, embed.vidsrc.pk (7) reached a playlist whose segments were refused, and vidspark.to (2) no longer exists. The streams carry no Arabic subtitles of their own (the site's players add them); use Sahra's subtitle search. Not listed: the site's live TV channels and football pages.",
+  "sections": [
+    { "id": "movies", "title": "Movies", "titleAr": "أفلام", "path": "/movie-archive/page/{page}/", "kind": "movie" },
+    { "id": "series", "title": "Series", "titleAr": "مسلسلات", "path": "/tv-library/page/{page}/", "kind": "series" },
+    { "id": "turkish", "title": "Turkish Series", "titleAr": "مسلسلات تركية", "path": "/tv-library/turkiye/page/{page}/", "kind": "series" },
+    { "id": "arabic-series", "title": "Arabic Series", "titleAr": "مسلسلات عربية", "path": "/gulf-drama/series/page/{page}/", "kind": "series" },
+    { "id": "arabic-movies", "title": "Arabic Movies", "titleAr": "أفلام عربية", "path": "/gulf-drama/movies/page/{page}/", "kind": "movie" },
+    { "id": "anime", "title": "Anime", "titleAr": "أنمي", "path": "/anime-archive/page/{page}/", "kind": "mixed" },
+    { "id": "top", "title": "Top 100 Movies", "titleAr": "أفضل 100 فيلم", "path": "/most-watched/page/{page}/", "kind": "movie" }
+  ],
+  "search": {
+    "path": "/gj/search/suggest?q={words}",
+    "list": {
+      "each": { "using": "json", "path": "items[*]" },
+      "fields": {
+        "title": { "using": "json", "path": "title" },
+        "link": { "using": "json", "path": "url", "cleanup": [ { "absolute": true } ] },
+        "poster": { "using": "json", "path": "poster", "cleanup": [ { "replace": "/t/p/w\\d+/", "with": "/t/p/w342/" } ] },
+        "year": { "using": "json", "path": "year" }
+      },
+      "kindRule": [
+        { "linkContains": "/cinema-film/", "kind": "movie" },
+        { "linkContains": "/drama-online/", "kind": "series" }
+      ]
+    }
+  },
+  "list": {
+    "each": { "using": "css", "select": "a.qsj-tile, a.qsj-pod, ol.qsj-rank a:has(img)" },
+    "fields": {
+      "title": { "using": "css", "select": "b" },
+      "link": { "using": "css", "take": "href", "cleanup": [ { "absolute": true } ] },
+      "poster": { "using": "css", "select": "img", "take": "src", "cleanup": [ { "replace": "/t/p/w\\d+/", "with": "/t/p/w342/" } ] },
+      "year": { "using": "css", "select": "b + small", "cleanup": [ { "replace": "^.*?\\b((?:19|20)\\d\\d)\\b.*$", "with": "$1" } ] }
+    },
+    "kindRule": [
+      { "linkContains": "/cinema-film/", "kind": "movie" },
+      { "linkContains": "/drama-online/", "kind": "series" }
+    ],
+    "nextPage": { "using": "css", "select": "a[rel=next]", "take": "href" }
+  },
+  "series": {
+    "title": { "using": "json", "path": "t", "within": { "using": "css", "select": "[data-fav]", "take": "data-fav" } },
+    "season": { "using": "css", "select": "[data-eps]", "take": "data-season" },
+    "plot": { "using": "css", "select": "p.qsj-desc:not(.qsj-muted)" },
+    "poster": { "using": "json", "path": "p", "within": { "using": "css", "select": "[data-fav]", "take": "data-fav" } },
+    "otherSeasons": {
+      "each": { "using": "css", "select": "nav[data-chips][aria-label=المواسم] a:not([aria-current])" },
+      "fields": {
+        "title": { "using": "css", "cleanup": [ { "trim": true } ] },
+        "link": { "using": "css", "take": "href", "cleanup": [ { "absolute": true } ] }
+      }
+    },
+    "episodes": {
+      "each": { "using": "css", "select": "a.qsj-ep" },
+      "fields": {
+        "title": { "using": "css", "select": "b" },
+        "link": { "using": "css", "take": "href", "cleanup": [ { "replace": "#.*$", "with": "" }, { "absolute": true } ] },
+        "episode": { "using": "css", "select": ".qsj-num", "cleanup": [ { "number": true } ] }
+      }
+    },
+    "moreEpisodes": {
+      "pages": {
+        "each": { "using": "css", "select": "[data-eps] button[data-from]:not(.qsj-on)" },
+        "fields": {
+          "from": { "using": "css", "take": "data-from" },
+          "show": { "using": "css", "select": "[data-eps]", "take": "data-tv", "scope": "page" },
+          "season": { "using": "css", "select": "[data-eps]", "take": "data-season", "scope": "page" }
+        }
+      },
+      "path": "/gj/tv/{show}/season/{season}/episodes?from={from}",
+      "episodes": {
+        "each": { "using": "json", "path": "episodes[*]" },
+        "fields": {
+          "title": { "using": "json", "path": "n", "cleanup": [ { "replace": "^(\\d+)$", "with": "الحلقة $1" } ] },
+          "link": { "using": "json", "path": "url", "cleanup": [ { "absolute": true } ] },
+          "episode": { "using": "json", "path": "n" }
+        }
+      }
+    }
+  },
+  "details": {
+    "plot": [
+      { "using": "css", "select": "p.qsj-desc:not(.qsj-muted)" },
+      { "using": "css", "select": "meta[property=\"og:description\"]", "take": "content" }
+    ],
+    "year": { "using": "css", "select": "p.qsj-en", "cleanup": [ { "replace": "^.*?\\b((?:19|20)\\d\\d)\\b.*$", "with": "$1" } ] },
+    "genres": { "using": "css", "select": "a.qsj-chip[href*=\"/genre/\"]" },
+    "tmdb": { "using": "json", "path": "u", "within": { "using": "css", "select": "[data-fav]", "take": "data-fav" },
+              "cleanup": [ { "replace": "^/cinema-film/(\\d+)-.*$", "with": "https://www.themoviedb.org/movie/$1" },
+                           { "replace": "^/drama-online/(\\d+)-.*$", "with": "https://www.themoviedb.org/tv/$1" } ] },
+    "poster": { "using": "json", "path": "p", "within": { "using": "css", "select": "[data-fav]", "take": "data-fav" } }
+  },
+  "play": {
+    "qualitiesSteps": [
+      { "request": { "path": "{link}" },
+        "extract": { "using": "regex",
+                     "pattern": "(data-resume=\"f54:p:movie:\\d+\"|data-type=\"tv\" data-id=\"\\d+\" data-s=\"\\d+\" data-e=\"\\d+\")",
+                     "cleanup": [ { "replace": "^data-resume=\"f54:p:movie:(\\d+)\"$", "with": "movie/$1" },
+                                  { "replace": "^data-type=\"tv\" data-id=\"(\\d+)\" data-s=\"(\\d+)\" data-e=\"(\\d+)\"$", "with": "tv/$1/$2/$3" } ] },
+        "as": "title" },
+      { "request": { "path": "/gj/play/{title}", "headers": { "Accept": "application/json", "Referer": "{link}" } } }
+    ],
+    "qualities": {
+      "each": { "using": "json", "path": "lines[*]",
+                "within": { "using": "regex", "pattern": "(?s)^(.*)$",
+                            "cleanup": [ { "replace": "(?s)^(.*?)(\\{[^{}]*vidnext\\.pro[^{}]*\\}),(.*)\\]\\}\\s*$", "with": "$1$3,$2]}" } ] } },
+      "fields": {
+        "label": { "using": "json", "path": "name" },
+        "link": { "using": "json", "path": "url",
+                  "cleanup": [ { "replace": "^(?!https://(?:www\\.2embed\\.cc|player\\.vidzee\\.wtf|vidnext\\.pro)/).*$", "with": "" } ] },
+        "source": { "using": "json", "path": "url",
+                    "cleanup": [ { "replace": "^https?://(?:www\\.|player\\.)?([^/]+)/.*$", "with": "$1" } ] }
+      }
+    },
+    "resolve": [],
+    "sources": { "each": { "using": "css", "select": "video source" },
+                 "fields": { "url": { "using": "css", "take": "src", "cleanup": [ { "absolute": true } ] } } },
+    "hoster": "direct",
+    "playHeaders": {}
+  },
+  "test": { "search": "love" }
+}
