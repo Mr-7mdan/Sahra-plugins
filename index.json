@@ -59,6 +59,14 @@
       "language": "ar"
     },
     {
+      "id": "akwampro",
+      "name": "AkwamPro",
+      "version": "1.0.0",
+      "icon": "https://www.akwam.pro/assets/42ca06d0/df59abd02728.png",
+      "file": "akwampro.json",
+      "language": "ar"
+    },
+    {
       "id": "apibay",
       "name": "apibay (The Pirate Bay)",
       "version": "1.0.0",
@@ -261,6 +269,34 @@
       "file": "resolvers/bigwarp.json",
       "hosts": [
         "bigwarp.*"
+      ]
+    },
+    {
+      "id": "twoembed",
+      "name": "2Embed (VidSrc.buzz)",
+      "version": "1.0.0",
+      "file": "resolvers/twoembed.json",
+      "hosts": [
+        "2embed.*",
+        "*.2embed.*"
+      ]
+    },
+    {
+      "id": "vidzee",
+      "name": "Vidzee",
+      "version": "1.0.0",
+      "file": "resolvers/vidzee.json",
+      "hosts": [
+        "player.vidzee.*"
+      ]
+    },
+    {
+      "id": "vidnext",
+      "name": "VidNext",
+      "version": "1.0.0",
+      "file": "resolvers/vidnext.json",
+      "hosts": [
+        "vidnext.*"
       ]
     }
   ]
