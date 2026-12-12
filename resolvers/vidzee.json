@@ -2,12 +2,12 @@
   "format": 1,
   "id": "vidzee",
   "name": "Vidzee",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "hosts": ["player.vidzee.*"],
   "headers": {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
   },
-  "notes": "Checked 2026-12-12 on AkwamPro's backup server (player.vidzee.wtf/embed/movie/TMDB, /embed/tv/TMDB/SEASON/EPISODE). API: the player asks core.vidzee.wtf/streams/movie/TMDB?s=peak (or /streams/tv/TMDB/S/E) for its server named peak; the answer is JSON whose url is the HLS playlist. Sahra builds that address from the embed's own. Fragile: the site's own player adds &e=1 and gets an encrypted answer it opens with WebAssembly, which Sahra cannot run; the plain answer is there only while the server still gives it without that flag. If this starts failing with \"Nothing matched on core.vidzee.wtf\", that is what closed. The playlist and its segments need Origin: https://player.vidzee.wtf (a Referer alone is refused). Its segments are MPEG-TS served as image/png. On 2026-12-12 the playlist host (planetaryodyssey.xyz) refused about one request in three at random (403), for films and episodes alike and whatever headers were sent, and its links expire within minutes: when the player says \"This link could not be played\", choosing Vidzee again often works. core.vidzee.wtf is not in hosts, so the Origin sent to the player stays the embed's. A title peak does not have answers 502, which Sahra shows as \"HTTP 502 from core.vidzee.wtf\": on 2026-12-12 it had 9 of 15 episodes tried (the misses were Turkish and Arabic series) and every film. The API's other servers are left out on purpose: tik (?s=tik) answers for some titles peak lacks, Esaret among them, but every segment of its playlists (p16-sg.tiktokcdn.com) came back as a 70-byte one-pixel image with no video behind it, whatever headers were sent, so it would list a server that never plays; v6:LANGUAGE (the languages /streams/languages/… names) is dubs.",
+  "notes": "Checked 2026-12-12 on AkwamPro's backup server (player.vidzee.wtf/embed/movie/TMDB, /embed/tv/TMDB/SEASON/EPISODE). API: the player asks core.vidzee.wtf/streams/movie/TMDB?s=peak (or /streams/tv/TMDB/S/E) for its server named peak; the answer is JSON whose url is the HLS playlist. Sahra builds that address from the embed's own. Fragile: the site's own player adds &e=1 and gets an encrypted answer it opens with WebAssembly, which Sahra cannot run; the plain answer is there only while the server still gives it without that flag. If this starts failing with \"Nothing matched on core.vidzee.wtf\", that is what closed. The playlist and its segments need Origin: https://player.vidzee.wtf (a Referer alone is refused). Its segments are MPEG-TS served as image/png. On 2026-12-12 the playlist host (planetaryodyssey.xyz) refused about one request in three at random (403), for films and episodes alike and whatever headers were sent, and its links expire within minutes: when the player says \"This link could not be played\", choosing Vidzee again often works. core.vidzee.wtf is not in hosts, so the Origin sent to the player stays the embed's. A title peak does not have answers 502, which the missing rule names, so Sahra says \"Vidzee doesn't have this title\" (a Sahra older than that key says \"HTTP 502 from core.vidzee.wtf\"): on 2026-12-12 it had 9 of 15 episodes tried (the misses were Turkish and Arabic series) and every film. The API's other servers are left out on purpose: tik (?s=tik) answers for some titles peak lacks, Esaret among them, but every segment of its playlists (p16-sg.tiktokcdn.com) came back as a 70-byte one-pixel image with no video behind it, whatever headers were sent, so it would list a server that never plays; v6:LANGUAGE (the languages /streams/languages/… names) is dubs.",
   "steps": [
     { "request": { "path": "{link}", "headers": { "Referer": "{link}" } },
       "extract": { "using": "redirect",
@@ -17,5 +17,6 @@
   ],
   "sources": { "each": { "using": "regex", "pattern": "(\\{.*\\})" }, "fields": { "url": { "using": "json", "path": "url" } } },
   "playHeaders": { "Origin": "{origin}" },
+  "missing": { "status": [404, 502] },
   "test": { "link": "https://player.vidzee.wtf/embed/movie/609681" }
 }
