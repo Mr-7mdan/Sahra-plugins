@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "twoembed",
+  "name": "2Embed (VidSrc.buzz)",
+  "version": "1.0.0",
+  "hosts": ["2embed.*", "*.2embed.*"],
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+  },
+  "notes": "Checked 2026-12-12 on AkwamPro's server 6 (www.2embed.cc/embed/TMDB for a movie, /embedtv/TMDB&s=1&e=1 for an episode). 2Embed is a page of other players; the frame it opens first differs per title, but every page lists a vidsrc.buzz player, so that one is followed. API, four requests: (1) the 2Embed page names the vidsrc.buzz player; (2) that page carries a short-lived token and the title's IMDb id; (3) /pl/api.php?a=sources lists its servers; (4) /pl/api.php?a=play mints an HLS playlist on vidsrc.buzz for one server. The server taken is the first with no language label or labelled English (the list also holds Hindi, Tamil and other dubs), else the first of any language. A title vidsrc.buzz does not have answers status none and fails as \"Nothing matched on vidsrc.buzz\": measured 16 of 19 recent AkwamPro titles had servers on the first call (the three without were Turkish and Arabic series). The streams' segments are MPEG-TS behind a 70-byte PNG header. No subtitles come with the stream.",
+  "steps": [
+    { "request": { "path": "{link}", "headers": { "Referer": "{link}" } },
+      "extract": { "using": "regex", "pattern": "go\\('(https://vidsrc\\.buzz/embed/[^']+)'\\)" },
+      "as": "player" },
+    { "request": { "path": "{player}", "headers": { "Referer": "{origin}/" } },
+      "extract": { "using": "regex", "pattern": "var Q = \\{[^}]*?\"t\":\"([^\"]+)\"" },
+      "as": "token",
+      "keep": {
+        "kind": { "using": "regex", "pattern": "var Q = \\{\"type\":\"(movie|tv)\"" },
+        "imdb": { "using": "regex", "pattern": "var Q = \\{[^}]*?\"id\":\"([^\"]+)\"" },
+        "season": { "using": "regex", "pattern": "var Q = \\{[^}]*?\"s\":(\\d+)" },
+        "episode": { "using": "regex", "pattern": "var Q = \\{[^}]*?\"e\":(\\d+)" }
+      } },
+    { "request": { "path": "https://vidsrc.buzz/pl/api.php?a=sources&type={kind}&id={imdb}&s={season}&e={episode}&t={token}",
+                   "headers": { "Referer": "{player}" } },
+      "extract": { "using": "regex",
+                   "pattern": "\\{\"ref\":\"([^\"]+)\"(?=,\"k\":\"[^\"]*\",\"name\":\"[^\"]*\",\"lang\":(?:null|\"English\")|(?!.*\"lang\":(?:null|\"English\")))" },
+      "as": "ref" },
+    { "request": { "path": "https://vidsrc.buzz/pl/api.php?a=play&ref={ref}&t={token}",
+                   "headers": { "Referer": "{player}" } } }
+  ],
+  "sources": { "each": { "using": "regex", "pattern": "(\\{.*\\})" }, "fields": { "url": { "using": "json", "path": "url" } } },
+  "playHeaders": {},
+  "test": { "link": "https://www.2embed.cc/embed/609681" }
+}
